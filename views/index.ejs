@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Work</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Team Work</h1>
+            <p>Manage your team's tasks</p>
+        </div>
+
+<a href="/members" class="members-btn"> Team Members </a>
+    </header>
+
+    <section class="stats">
+
+        <div class="stat">
+            <h3>Total Tasks</h3>
+            <strong><%= tasks.length %></strong>
+        </div>
+
+        <div class="stat">
+            <h3>Pending</h3>
+            <strong>
+                <%= tasks.filter(t => t.status === "Pending").length %>
+            </strong>
+        </div>
+
+        <div class="stat">
+            <h3>In Progress</h3>
+            <strong>
+                <%= tasks.filter(t => t.status === "In Progress").length %>
+            </strong>
+        </div>
+
+        <div class="stat">
+            <h3>Completed</h3>
+            <strong>
+                <%= tasks.filter(t => t.status === "Completed").length %>
+            </strong>
+        </div>
+
+    </section>
+
+
+    <section class="add-task">
+
+        <h2>Add New Task</h2>
+
+        <form action="/tasks/add" method="POST">
+
+            <input
+                type="text"
+                name="title"
+                placeholder="Task title"
+                required
+            >
+
+            <textarea
+                name="description"
+                placeholder="Task description"
+            ></textarea>
+
+            <select name="memberId" required>
+
+                <option value="">
+                    Assign to member
+                </option>
+
+                <% members.forEach(member => { %>
+
+                    <option value="<%= member.id %>">
+                        <%= member.name %>
+                    </option>
+
+                <% }) %>
+
+            </select>
+
+            <button type="submit">
+                Add Task
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="tasks">
+
+        <h2>Team Tasks</h2>
+
+        <% if (tasks.length === 0) { %>
+
+            <p class="empty">
+                No tasks yet.
+            </p>
+
+        <% } %>
+
+
+        <% tasks.forEach(task => { 
+
+            const member = members.find(
+                m => m.id === task.memberId
+            );
+
+        %>
+
+            <div class="task-card">
+
+                <div class="task-info">
+
+                    <h3>
+                        <%= task.title %>
+                    </h3>
+
+                    <p>
+                        <%= task.description %>
+                    </p>
+
+                    <small>
+                        Assigned to:
+                        <strong>
+                            <%= member ? member.name : "Unknown" %>
+                        </strong>
+                    </small>
+
+                </div>
+
+
+                <div class="task-actions">
+
+                    <form
+                        action="/tasks/status/<%= task.id %>"
+                        method="POST"
+                    >
+
+                        <select
+                            name="status"
+                            onchange="this.form.submit()"
+                        >
+
+                            <option
+                                value="Pending"
+                                <%= task.status === "Pending" ? "selected" : "" %>
+                            >
+                                Pending
+                            </option>
+
+                            <option
+                                value="In Progress"
+                                <%= task.status === "In Progress" ? "selected" : "" %>
+                            >
+                                In Progress
+                            </option>
+
+                            <option
+                                value="Completed"
+                                <%= task.status === "Completed" ? "selected" : "" %>
+                            >
+                                Completed
+                            </option>
+
+                        </select>
+
+                    </form>
+
+
+                    <form
+                        action="/tasks/delete/<%= task.id %>"
+                        method="POST"
+                    >
+
+                        <button class="delete">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </section>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Team Members</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Team Members</h1>
+            <p>Manage your team</p>
+        </div>
+
+        <a href="/" class="members-btn"> Back to Tasks </a>
+    </header>
+
+
+    <section class="add-task">
+
+        <h2>Add Team Member</h2>
+
+        <form action="/members/add" method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Member name"
+                required
+            >
+
+            <button>
+                Add Member
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <section class="tasks">
+
+        <h2>Members</h2>
+
+        <% members.forEach(member => { %>
+
+            <div class="task-card">
+
+                <div class="avatar">
+                    <%= member.name.charAt(0).toUpperCase() %>
+                </div>
+
+                <div class="task-info">
+
+                    <h3>
+                        <%= member.name %>
+                    </h3>
+
+                    <p>
+                        Team Member
+                    </p>
+
+                </div>
+
+            </div>
+
+        <% }) %>
+
+    </section>
+
+</div>
+
+</body>
+</html>
